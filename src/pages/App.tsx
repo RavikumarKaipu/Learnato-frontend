@@ -10,7 +10,10 @@ type Status = 'all' | 'open' | 'answered'
 function useSocket() {
   const [socket, setSocket] = useState<Socket | null>(null)
   useEffect(() => {
-    const s = io((import.meta.env.VITE_API_URL || 'http://localhost:4000').replace(/\/$/, ''))
+    const s = io(import.meta.env.VITE_API_URL, {
+  transports: ['websocket'],
+  withCredentials: true
+});
     setSocket(s)
     return () => { s.disconnect() }
   }, [])
